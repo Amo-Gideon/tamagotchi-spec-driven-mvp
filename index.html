@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiny Tamagotchi MVP</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="start-screen" class="card">
+        <h1>Tiny Tamagotchi</h1>
+        <p>Name your pet to begin.</p>
+        <form id="start-form" class="start-form">
+          <label for="pet-name-input">Pet Name</label>
+          <input
+            id="pet-name-input"
+            name="petName"
+            type="text"
+            maxlength="20"
+            required
+            autocomplete="off"
+            placeholder="Ex: Mochi"
+          />
+          <button type="submit">Start Game</button>
+        </form>
+      </section>
+
+      <section id="game-screen" class="card hidden" aria-live="polite">
+        <header class="game-header">
+          <h2 id="pet-title">Your Pet</h2>
+          <p id="lifecycle-badge" class="badge normal">Normal</p>
+        </header>
+
+        <div class="stats-grid">
+          <article class="stat-row">
+            <div class="stat-label-row">
+              <span>Hunger</span>
+              <span id="hunger-value">80/100</span>
+            </div>
+            <div
+              id="hunger-bar"
+              class="progress-fill hunger"
+              role="progressbar"
+              aria-label="Hunger"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="80"
+            ></div>
+            <div class="progress-track" aria-hidden="true"></div>
+          </article>
+
+          <article class="stat-row">
+            <div class="stat-label-row">
+              <span>Happiness</span>
+              <span id="happiness-value">80/100</span>
+            </div>
+            <div
+              id="happiness-bar"
+              class="progress-fill happiness"
+              role="progressbar"
+              aria-label="Happiness"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="80"
+            ></div>
+            <div class="progress-track" aria-hidden="true"></div>
+          </article>
+
+          <article class="stat-row">
+            <div class="stat-label-row">
+              <span>Energy</span>
+              <span id="energy-value">80/100</span>
+            </div>
+            <div
+              id="energy-bar"
+              class="progress-fill energy"
+              role="progressbar"
+              aria-label="Energy"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="80"
+            ></div>
+            <div class="progress-track" aria-hidden="true"></div>
+          </article>
+        </div>
+
+        <p id="status-message" class="status-message">Take care of your pet.</p>
+
+        <div class="actions">
+          <button id="feed-btn" type="button">Feed</button>
+          <button id="play-btn" type="button">Play</button>
+          <button id="rest-btn" type="button">Rest</button>
+        </div>
+      </section>
+
+      <section id="game-over-screen" class="card hidden">
+        <h2>Game Over</h2>
+        <p id="game-over-message"></p>
+        <button id="restart-btn" type="button">Restart</button>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
